@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daraz Smart Buyer</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 290px;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      background: #fff;
+      color: #111827;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #f57224 0%, #d9621e 100%);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .header-icon { font-size: 26px; }
+    .header-text h1 { font-size: 14px; font-weight: 800; color: #fff; }
+    .header-text p  { font-size: 11px; color: rgba(255,255,255,0.75); margin-top: 2px; }
+
+    /* Pro badge in header */
+    .header-pro {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 800;
+      background: #1e293b;
+      color: #fbbf24;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.08em;
+      display: none;
+    }
+    .header-pro.visible { display: block; }
+
+    .body { padding: 14px 15px; }
+
+    /* Toggle row */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .toggle-label { font-weight: 700; font-size: 13px; }
+    .toggle-sub   { font-size: 11px; color: #6b7280; margin-top: 1px; }
+
+    /* Switch */
+    .switch { position: relative; display: inline-block; width: 40px; height: 22px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0;
+      background: #d1d5db; border-radius: 22px; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 16px; height: 16px;
+      left: 3px; bottom: 3px;
+      background: white; border-radius: 50%;
+      transition: transform 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    input:checked + .slider { background: #f57224; }
+    input:checked + .slider::before { transform: translateX(18px); }
+
+    /* Status card */
+    .status-card {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid;
+      margin-bottom: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .status-card.on-product  { background: #f0fdf4; border-color: #86efac; color: #14532d; }
+    .status-card.off-product { background: #f9fafb; border-color: #e5e7eb; color: #6b7280; }
+    .status-card.on-amazon   { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+    .status-icon { font-size: 15px; display: block; margin-bottom: 4px; }
+
+    /* Pro unlock section */
+    .pro-section {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .pro-header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pro-header-title { font-size: 12px; font-weight: 700; color: #fbbf24; }
+    .pro-status       { font-size: 10px; color: #94a3b8; }
+    .pro-status.unlocked { color: #4ade80; font-weight: 600; }
+
+    .pro-features {
+      padding: 10px 12px;
+      background: #f8fafc;
+    }
+    .pro-features ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .pro-features li { font-size: 11.5px; color: #374151; }
+
+    .unlock-btn {
+      width: 100%;
+      padding: 8px;
+      background: #f57224;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+    .unlock-btn:hover { background: #d9621e; }
+    .unlock-btn:disabled { background: #16a34a; cursor: default; }
+
+    /* How it works */
+    .section-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+    .steps { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .step  { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: #374151; line-height: 1.4; }
+    .step-num {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: #f57224;
+      color: white;
+      font-size: 10px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 9px 15px;
+      border-top: 1px solid #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .version { font-size: 10px; color: #9ca3af; }
+    .open-daraz {
+      font-size: 11px; color: #f57224;
+      text-decoration: none; font-weight: 600;
+      background: none; border: none;
+      padding: 0; cursor: pointer; font-family: inherit;
+    }
+    .open-daraz:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <span class="header-icon">🛡️</span>
+    <div class="header-text">
+      <h1>Daraz Smart Buyer</h1>
+      <p>Product intelligence engine</p>
+    </div>
+    <span class="header-pro" id="header-pro">PRO</span>
+  </div>
+
+  <div class="body">
+
+    <!-- Enable/Disable toggle -->
+    <div class="toggle-row">
+      <div>
+        <div class="toggle-label">Extension Active</div>
+        <div class="toggle-sub">Auto-analyzes product pages</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="toggle" checked />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <!-- Page status -->
+    <div class="status-card off-product" id="status-card">
+      <span class="status-icon">ℹ️</span>
+      Open a Daraz product page to see the full intelligence panel.
+    </div>
+
+    <!-- Pro section -->
+    <div class="pro-section">
+      <div class="pro-header">
+        <span class="pro-header-title">💎 Pro Intelligence</span>
+        <span class="pro-status" id="pro-status">Not activated</span>
+      </div>
+      <div class="pro-features">
+        <ul>
+          <li>🔍 Fake review detection</li>
+          <li>🤖 AI quality prediction</li>
+          <li>🚨 Scam & deception alerts</li>
+          <li>💰 Price tracking & history</li>
+          <li>🏪 Deep seller trust scoring</li>
+          <li>⭐ Ranked alternative products</li>
+        </ul>
+        <button class="unlock-btn" id="unlock-btn">Unlock Pro — $1 one-time</button>
+      </div>
+    </div>
+
+    <!-- How it works -->
+    <div class="section-title">How It Works</div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <span>Open any Daraz product listing</span>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <span>The panel auto-appears with a market intelligence score</span>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <span>Pro mode adds fake review detection, AI quality scoring &amp; more</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <span class="version">v1.0.0</span>
+    <button class="open-daraz" id="open-daraz">Open Daraz →</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

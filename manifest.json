@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Daraz Smart Buyer — Product Intelligence",
+  "short_name": "Daraz Smart Buyer",
+  "version": "1.0.0",
+  "description": "Smart purchasing intelligence for Daraz. Risk scoring, fake review detection, market price comparison, and AI-style quality prediction.",
+
+  "permissions": [
+    "storage",
+    "activeTab",
+    "alarms"
+  ],
+
+  "host_permissions": [
+    "https://*.daraz.pk/*",
+    "https://*.daraz.com.bd/*",
+    "https://*.daraz.lk/*",
+    "https://*.daraz.com.np/*",
+    "https://*.daraz.com.mm/*",
+    "https://*.daraz.com/*"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.daraz.pk/*",
+        "https://*.daraz.com.bd/*",
+        "https://*.daraz.lk/*",
+        "https://*.daraz.com.np/*",
+        "https://*.daraz.com.mm/*",
+        "https://*.daraz.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Daraz Smart Buyer",
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "icons": {
+    "16":  "icons/icon16.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
